@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pages/07-地下水流與溶質傳輸圖集.md | Lin & Yeh (2017) 滯後抽水降深模型 Wiki</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="site-header">
+    <div class="brand">
+      <a href="../Home.html">Lin & Yeh (2017) 滯後抽水降深模型 Wiki</a>
+      <span>Leaky Confined Aquifer | Constant-Rate Pumping</span>
+    </div>
+    <nav class="top-nav">
+      <a href="../Home.html">Lin &amp; Yeh (2017) 滯後抽水降深模型 Wiki</a>
+<a href="../index.html">首頁索引</a>
+<a href="../pages__00-前言-解析解與數值解.html">前言：解析解與數值解</a>
+<a href="../pages__00-論文總覽.html">論文總覽</a>
+<a href="../pages__01-研究動機與核心主張.html">研究動機與核心主張</a>
+<a href="../pages__02-數學模型與假設.html">數學模型與假設</a>
+<a href="../pages__03-解析解與方法.html">解析解與方法</a>
+<a href="../pages__04-結果與參數意義.html">結果與參數意義</a>
+<a href="../pages__05-案例與應用.html">案例與應用</a>
+<a href="../pages__06-符號與參數表.html">符號與參數表</a>
+<a href="../pages__07-地下水流與溶質傳輸圖集.html">地下水流與溶質傳輸圖集</a>
+<a href="../pages__99-資料來源與檔案說明.html">資料來源與檔案說明</a>
+    </nav>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="sidebar-block">
+        <h2>本站說明</h2>
+        <p>這個頁面屬於 raw 區，提供原始 PDF、抽字結果與 Markdown 原文對照。</p>
+      </section>
+      <section class="sidebar-block">
+        <h2>來源與對照</h2>
+        
+        <p><a href="index.html">開啟 raw 索引</a></p>
+      </section>
+      <section class="sidebar-block">
+        <h2>主題頁面</h2>
+        <ul class="sidebar-list">
+          <li><a href="../pages__00-前言-解析解與數值解.html">前言：解析解與數值解</a></li><li><a href="../pages__00-論文總覽.html">論文總覽</a></li><li><a href="../pages__01-研究動機與核心主張.html">研究動機與核心主張</a></li><li><a href="../pages__02-數學模型與假設.html">數學模型與假設</a></li><li><a href="../pages__03-解析解與方法.html">解析解與方法</a></li><li><a href="../pages__04-結果與參數意義.html">結果與參數意義</a></li><li><a href="../pages__05-案例與應用.html">案例與應用</a></li><li><a href="../pages__06-符號與參數表.html">符號與參數表</a></li><li><a href="../pages__07-地下水流與溶質傳輸圖集.html">地下水流與溶質傳輸圖集</a></li><li><a href="../pages__99-資料來源與檔案說明.html">資料來源與檔案說明</a></li>
+        </ul>
+      </section>
+    </aside>
+    <article class="content-card prose">
+      <h1>pages/07-地下水流與溶質傳輸圖集.md</h1><p>這裡顯示此頁對應的 Markdown 原始內容。</p><pre class="source-pre"># 地下水流與溶質傳輸圖集
+
+本頁集中整理本次對話產生的最終版圖檔與動畫。內容由二維模型域開始，接著呈現抽水造成的水頭變化、水流與溶質傳輸耦合，以及多孔介質中的解析解空間分布。
+
+&lt;div class=&quot;reference-box&quot;&gt;&lt;p&gt;&lt;strong&gt;方程式來源說明：&lt;/strong&gt;本頁的地下水流與溶質傳輸方程式是地下水水文學中的標準控制方程，並非 Lin 與 Yeh（2017）滯後抽水論文中的原式。地下水流部分依據 Theis（1935）抽水理論及 USGS MODFLOW 控制方程；溶質傳輸部分依據 Ogata 與 Banks（1961）的多孔介質延散方程，二維解析解形式參考 Sauty（1980）與 Domenico（1987）。本頁依圖示條件加入遲滯、一階衰減、井源匯與無通量邊界。&lt;/p&gt;&lt;/div&gt;
+
+## 1. 二維地下水流數值模型
+
+&lt;figure class=&quot;visual-figure&quot;&gt;&lt;img src=&quot;raw/二維地下水流數值模型示意圖.png&quot; alt=&quot;二維地下水流數值模型示意圖&quot;&gt;&lt;figcaption&gt;矩形模型域、離散化網格、抽水井位置與邊界條件。模型尺寸為 L_x 與 L_y，網格間距為 Δx 與 Δy。&lt;/figcaption&gt;&lt;/figure&gt;
+
+飽和多孔介質中的二維地下水流控制方程可寫為：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;S&lt;/span&gt;&lt;sub&gt;s&lt;/sub&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;eq-paren&quot;&gt;(&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;K&lt;/span&gt;&lt;sub&gt;x&lt;/sub&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-paren&quot;&gt;)&lt;/span&gt;
+    &lt;span&gt;+&lt;/span&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;eq-paren&quot;&gt;(&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;K&lt;/span&gt;&lt;sub&gt;y&lt;/sub&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-paren&quot;&gt;)&lt;/span&gt;
+    &lt;span&gt;+&lt;/span&gt;&lt;span class=&quot;eq-i&quot;&gt;W&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（1）&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+若以完全貫穿井表示局部抽水或注水，井源匯可寫成：
+
+&lt;div class=&quot;equation-block compact&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;W&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;Q&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;B&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;δ&lt;/span&gt;(&lt;span class=&quot;eq-vector&quot;&gt;x&lt;/span&gt; − &lt;span class=&quot;eq-vector&quot;&gt;x&lt;/span&gt;&lt;sub&gt;0&lt;/sub&gt;)&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（2）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+- h 為水頭。
+- S_s 為比儲水係數。
+- K_x 與 K_y 為座標方向上的水力傳導係數。
+- W 為單位體積的水源匯項；抽水或注水的正負號須依模型慣例定義。
+
+&lt;div class=&quot;reference-box&quot;&gt;&lt;p&gt;&lt;strong&gt;主要出處：&lt;/strong&gt;Harbaugh, A. W.（2005），&lt;a href=&quot;https://pubs.usgs.gov/tm/2005/tm6A16/PDF/TM6A16.pdf&quot;&gt;MODFLOW-2005, The U.S. Geological Survey Modular Ground-Water Model—the Ground-Water Flow Process&lt;/a&gt;，USGS Techniques and Methods 6-A16。抽水井瞬變理論另參考 Theis, C. V.（1935），&lt;a href=&quot;https://doi.org/10.1029/TR016i002p00519&quot;&gt;The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using ground-water storage&lt;/a&gt;。&lt;/p&gt;&lt;/div&gt;
+
+## 2. 抽水水頭等值線雙情境動畫
+
+&lt;figure class=&quot;visual-figure&quot;&gt;&lt;img src=&quot;raw/地下水抽水水頭等值線雙情境動畫.gif&quot; alt=&quot;地下水抽水水頭等值線雙情境動畫&quot;&gt;&lt;figcaption&gt;比較四邊定水頭邊界與右側不透水邊界。動畫中的白色曲線表示地下水流線，水頭漏斗隨抽水時間逐漸形成。&lt;/figcaption&gt;&lt;/figure&gt;
+
+右側不透水邊界採用：
+
+&lt;div class=&quot;equation-block compact&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;n&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（3）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+水頭梯度透過 Darcy 定律轉換為 Darcy 流速，再除以孔隙率得到平均孔隙水流速：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-vector&quot;&gt;q&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;−&lt;span class=&quot;eq-i&quot;&gt;K&lt;/span&gt; ∇&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（4a）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-vector&quot;&gt;v&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-vector&quot;&gt;q&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;θ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span&gt;= −&lt;/span&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;K&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;θ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span&gt;∇&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（4b）&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+## 3. 抽水移除污染物耦合動畫
+
+&lt;figure class=&quot;visual-figure&quot;&gt;&lt;img src=&quot;raw/二維耦合抽水移除污染物濃度等高線動畫_無通量邊界.gif&quot; alt=&quot;二維耦合抽水移除污染物濃度等高線動畫&quot;&gt;&lt;figcaption&gt;模型域初始充滿污染物，抽水井持續移除溶質；兩種地下水流邊界情境皆採溶質無通量邊界。色階表示相對濃度 C/C_0。&lt;/figcaption&gt;&lt;/figure&gt;
+
+考慮遲滯、一階衰減與源匯的溶質傳輸方程式為：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;R&lt;/span&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;
+    &lt;span&gt;∇ · (&lt;span class=&quot;eq-vector&quot;&gt;D&lt;/span&gt; ∇&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;)&lt;/span&gt;
+    &lt;span&gt;−&lt;/span&gt;&lt;span&gt;∇ · (&lt;span class=&quot;eq-vector&quot;&gt;v&lt;/span&gt; &lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;)&lt;/span&gt;
+    &lt;span&gt;−&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;λC&lt;/span&gt;&lt;/span&gt;
+    &lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;Q&lt;/span&gt;&lt;sub&gt;C&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（5）&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+地下水流與溶質傳輸主要在對流項耦合：
+
+&lt;div class=&quot;equation-block compact&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-vector&quot;&gt;v&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;−&lt;/span&gt;
+  &lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;K&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;θ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span&gt;∇&lt;span class=&quot;eq-i&quot;&gt;h&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（6a）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;對流項&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;−∇ · (&lt;span class=&quot;eq-vector&quot;&gt;v&lt;/span&gt; &lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;)&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（6b）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+本動畫使用的初始條件與溶質邊界條件為：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;, 0)&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;&lt;sub&gt;0&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（7a）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;∂&lt;span class=&quot;eq-i&quot;&gt;n&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（7b）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;visual-note&quot;&gt;初始濃度不是零。C(x,y,0)=C_0 表示模型域一開始充滿污染物；若設為 C=0，則代表初始時沒有污染物可供抽除。&lt;/div&gt;
+
+&lt;div class=&quot;reference-box&quot;&gt;&lt;p&gt;&lt;strong&gt;主要出處：&lt;/strong&gt;Ogata, A., and Banks, R. B.（1961），&lt;a href=&quot;https://pubs.usgs.gov/pp/0411a/report.pdf&quot;&gt;A Solution of the Differential Equation of Longitudinal Dispersion in Porous Media&lt;/a&gt;，USGS Professional Paper 411-A。該報告由質量守恆建立多孔介質中的對流延散方程，並定義平均流速為表觀流速除以孔隙率。本頁加入的遲滯、衰減與井源匯屬於常見反應性傳輸擴充。&lt;/p&gt;&lt;/div&gt;
+
+## 4. 多孔介質溶質傳輸解析解
+
+&lt;figure class=&quot;visual-figure&quot;&gt;&lt;img src=&quot;raw/多孔介質溶質傳輸解析解空間分布圖.png&quot; alt=&quot;多孔介質溶質傳輸解析解空間分布圖&quot;&gt;&lt;figcaption&gt;固定時間 t=260 的二維瞬時點源解析解。濃度中心受地下水流搬運而移向下游，縱向延散使污染羽沿流向拉長，橫向延散控制側向展寬。&lt;/figcaption&gt;&lt;/figure&gt;
+
+多孔介質中的平均孔隙水流速與水動力延散係數為：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;q&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;θ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（8a）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;L&lt;/sub&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;α&lt;/span&gt;&lt;sub&gt;L&lt;/sub&gt; &lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt; + &lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;m&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（8b）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;T&lt;/sub&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;α&lt;/span&gt;&lt;sub&gt;T&lt;/sub&gt; &lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt; + &lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;m&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（8c）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+為了讓解析解排版與遲滯項清楚分離，先定義有效參數：
+
+&lt;div class=&quot;equation-block compact&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;R&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（9a）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;L&lt;/sub&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;L&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;R&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（9b）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;T&lt;/sub&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;T&lt;/sub&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;R&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（9c）&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;λ&lt;/span&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span class=&quot;eq-frac&quot;&gt;&lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;λ&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;den&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;R&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;eq-label&quot;&gt;（9d）&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+固定時間下的二維瞬時點源解析解，改寫成主式與兩個明確定義：
+
+&lt;div class=&quot;equation-block&quot;&gt;
+&lt;div class=&quot;eq-aligned&quot;&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;C&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;A&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;/span&gt;
+    &lt;span class=&quot;eq-exp&quot;&gt;exp&lt;span class=&quot;eq-paren&quot;&gt;[&lt;/span&gt;&lt;span&gt;−&lt;span class=&quot;eq-i&quot;&gt;Φ&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;/span&gt;&lt;span class=&quot;eq-paren&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;eq-label&quot;&gt;（10）&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;A&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;
+      &lt;span class=&quot;num&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;M&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;den&quot;&gt;4π&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span&gt;·&lt;/span&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;
+      &lt;span class=&quot;num&quot;&gt;1&lt;/span&gt;
+      &lt;span class=&quot;den&quot;&gt;&lt;math class=&quot;eq-native-root&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;msubsup&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mi&gt;L&lt;/mi&gt;&lt;mo&gt;*&lt;/mo&gt;&lt;/msubsup&gt;&lt;mspace width=&quot;0.25em&quot;/&gt;&lt;msubsup&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mo&gt;*&lt;/mo&gt;&lt;/msubsup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;/math&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;eq-label&quot;&gt;（11）&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;eq-lhs&quot;&gt;&lt;span class=&quot;eq-i&quot;&gt;Φ&lt;/span&gt;(&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;, &lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;/span&gt;
+  &lt;span class=&quot;eq-rel&quot;&gt;=&lt;/span&gt;
+  &lt;span class=&quot;eq-rhs&quot;&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;
+      &lt;span class=&quot;num&quot;&gt;(&lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt; − &lt;span class=&quot;eq-i&quot;&gt;x&lt;/span&gt;&lt;sub&gt;0&lt;/sub&gt; − &lt;span class=&quot;eq-i&quot;&gt;v&lt;/span&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;)&lt;sup&gt;2&lt;/sup&gt;&lt;/span&gt;
+      &lt;span class=&quot;den&quot;&gt;4&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;L&lt;/sub&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span&gt;+&lt;/span&gt;
+    &lt;span class=&quot;eq-frac&quot;&gt;
+      &lt;span class=&quot;num&quot;&gt;(&lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt; − &lt;span class=&quot;eq-i&quot;&gt;y&lt;/span&gt;&lt;sub&gt;0&lt;/sub&gt;)&lt;sup&gt;2&lt;/sup&gt;&lt;/span&gt;
+      &lt;span class=&quot;den&quot;&gt;4&lt;span class=&quot;eq-i&quot;&gt;D&lt;/span&gt;&lt;sub&gt;T&lt;/sub&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;eq-i&quot;&gt;λ&lt;/span&gt;&lt;sup&gt;*&lt;/sup&gt;&lt;span class=&quot;eq-i&quot;&gt;t&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;eq-label&quot;&gt;（12）&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+本圖採用：
+
+| 參數 | 數值 |
+| --- | --- |
+| 時間 t | 260 |
+| 孔隙率 θ | 0.30 |
+| Darcy 流速 q | 0.34 |
+| 平均孔隙水流速 v | 1.13 |
+| 縱向延散度 α_L | 24.0 |
+| 橫向延散度 α_T | 4.8 |
+| 縱向延散係數 D_L | 27.3 |
+| 橫向延散係數 D_T | 5.5 |
+| 遲滯因子 R | 1.35 |
+
+&lt;div class=&quot;reference-box&quot;&gt;&lt;p&gt;&lt;strong&gt;二維解析解參考：&lt;/strong&gt;Sauty, J. P.（1980），&lt;a href=&quot;https://doi.org/10.1029/WR016i001p00145&quot;&gt;An Analysis of Hydrodispersive Transfer in Aquifers&lt;/a&gt;，Water Resources Research，16(1)，145–158；Domenico, P. A.（1987），&lt;a href=&quot;https://doi.org/10.1016/0022-1694(87)90127-2&quot;&gt;An Analytical Model for Multidimensional Transport of a Decaying Contaminant Species&lt;/a&gt;，Journal of Hydrology，91，49–58。本圖採用的瞬時點源高斯形式是均勻流場、常數延散係數及一階衰減條件下的基本解；不是直接複製上述任一篇論文的單一公式。&lt;/p&gt;&lt;/div&gt;
+
+## 參考文獻
+
+1. Theis, C. V.（1935）. The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using ground-water storage. Transactions, American Geophysical Union, 16, 519–524. DOI: `10.1029/TR016i002p00519`.
+2. Harbaugh, A. W.（2005）. MODFLOW-2005, The U.S. Geological Survey Modular Ground-Water Model—the Ground-Water Flow Process. USGS Techniques and Methods 6-A16.
+3. Ogata, A., and Banks, R. B.（1961）. A Solution of the Differential Equation of Longitudinal Dispersion in Porous Media. USGS Professional Paper 411-A.
+4. Sauty, J. P.（1980）. An Analysis of Hydrodispersive Transfer in Aquifers. Water Resources Research, 16(1), 145–158. DOI: `10.1029/WR016i001p00145`.
+5. Domenico, P. A.（1987）. An Analytical Model for Multidimensional Transport of a Decaying Contaminant Species. Journal of Hydrology, 91, 49–58. DOI: `10.1016/0022-1694(87)90127-2`.
+
+## 最終版檔案
+
+- `raw/二維地下水流數值模型示意圖.png`
+- `raw/地下水抽水水頭等值線雙情境動畫.gif`
+- `raw/二維耦合抽水移除污染物濃度等高線動畫_無通量邊界.gif`
+- `raw/多孔介質溶質傳輸解析解空間分布圖.png`
+</pre>
+    </article>
+  </main>
+</body>
+</html>

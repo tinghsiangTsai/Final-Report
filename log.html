@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新紀錄 | Lin & Yeh (2017) 滯後抽水降深模型 Wiki</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="site-header">
+    <div class="brand">
+      <a href="Home.html">Lin & Yeh (2017) 滯後抽水降深模型 Wiki</a>
+      <span>Leaky Confined Aquifer | Constant-Rate Pumping</span>
+    </div>
+    <nav class="top-nav">
+      <a href="Home.html">Lin &amp; Yeh (2017) 滯後抽水降深模型 Wiki</a>
+<a href="index.html">首頁索引</a>
+<a href="pages__00-前言-解析解與數值解.html">前言：解析解與數值解</a>
+<a href="pages__00-論文總覽.html">論文總覽</a>
+<a href="pages__01-研究動機與核心主張.html">研究動機與核心主張</a>
+<a href="pages__02-數學模型與假設.html">數學模型與假設</a>
+<a href="pages__03-解析解與方法.html">解析解與方法</a>
+<a href="pages__04-結果與參數意義.html">結果與參數意義</a>
+<a href="pages__05-案例與應用.html">案例與應用</a>
+<a href="pages__06-符號與參數表.html">符號與參數表</a>
+<a href="pages__07-地下水流與溶質傳輸圖集.html">地下水流與溶質傳輸圖集</a>
+<a href="pages__99-資料來源與檔案說明.html">資料來源與檔案說明</a>
+    </nav>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="sidebar-block">
+        <h2>本站說明</h2>
+        <p>這個頁面是整理後的閱讀版內容，適合順著導覽理解論文脈絡。</p>
+      </section>
+      <section class="sidebar-block">
+        <h2>來源與對照</h2>
+        <p><a href="raw/source__log_md.html">查看對應 Markdown</a></p>
+        <p><a href="raw/index.html">開啟 raw 索引</a></p>
+      </section>
+      <section class="sidebar-block">
+        <h2>主題頁面</h2>
+        <ul class="sidebar-list">
+          <li><a href="pages__00-前言-解析解與數值解.html">前言：解析解與數值解</a></li><li><a href="pages__00-論文總覽.html">論文總覽</a></li><li><a href="pages__01-研究動機與核心主張.html">研究動機與核心主張</a></li><li><a href="pages__02-數學模型與假設.html">數學模型與假設</a></li><li><a href="pages__03-解析解與方法.html">解析解與方法</a></li><li><a href="pages__04-結果與參數意義.html">結果與參數意義</a></li><li><a href="pages__05-案例與應用.html">案例與應用</a></li><li><a href="pages__06-符號與參數表.html">符號與參數表</a></li><li><a href="pages__07-地下水流與溶質傳輸圖集.html">地下水流與溶質傳輸圖集</a></li><li><a href="pages__99-資料來源與檔案說明.html">資料來源與檔案說明</a></li>
+        </ul>
+      </section>
+    </aside>
+    <article class="content-card prose">
+      <h1>更新紀錄</h1>
+<h2>[2026-04-28] update | 新增解析解與數值解前言</h2>
+<ul>
+<li>新增前言頁 <code>pages/00-前言-解析解與數值解.md</code></li>
+<li>以表格整理解析解與數值解的核心差異、優缺點與用途</li>
+<li>更新首頁與索引導覽，讓前言頁排在前面</li>
+</ul>
+<h2>[2026-04-27] ingest | Lin &amp; Yeh (2017) 滯後抽水降深模型</h2>
+<ul>
+<li>建立新 wiki 骨架：<code>raw/</code>、<code>pages/</code>、<code>scripts/</code>、<code>site/</code>。</li>
+<li>收錄原始論文 PDF 與抽取文字。</li>
+<li>完成首頁、索引、紀錄與維護規範檔。</li>
+<li>依論文內容整理研究動機、數學模型、解析方法、結果參數意義、案例應用與符號表。</li>
+<li>建立可由 localhost 閱讀的靜態站點。</li>
+</ul>
+<h2>[2026-05-05] figure | 二維地下水流數值模型示意圖</h2>
+<ul>
+<li>新增 <code>scripts/create_groundwater_model_figure.py</code>，以程式方式繪製矩形數值模型示意圖。</li>
+<li>輸出 <code>raw/二維地下水流數值模型示意圖.png</code>。</li>
+<li>圖中包含矩形空間邊界、邊界條件標示、抽水井位置 <code>(x_0, y_0)</code>、離散化網格，以及 <code>L_x</code>、<code>L_y</code>、<code>Δx</code>、<code>Δy</code> 標示。</li>
+</ul>
+<h2>[2026-05-05] animation | 抽水水頭等值線雙情境比較</h2>
+<ul>
+<li>新增 <code>scripts/create_groundwater_contour_animation.py</code>，以二維有限差分方式模擬抽水下水頭 <code>h(x,y,t)</code> 的時變分布。</li>
+<li>輸出 <code>raw/地下水抽水水頭等值線雙情境動畫.gif</code>，左右並排比較四邊定水頭邊界與右邊界改為第二類邊界條件 <code>dh/dn = 0</code> 的不透水情境。</li>
+<li>另存 <code>raw/地下水抽水水頭等值線雙情境末時刻.png</code> 供報告靜態引用。</li>
+<li>更新動畫疊加流線標示，以顯示抽水條件下的流動方向與不透水邊界造成的流線偏折。</li>
+<li>將流線改為固定起始點生成的完整流線，並改成動畫期間僅更新等值線、不逐幀重畫流線。</li>
+<li>依後續需求修正流線行為：流線改為隨時間更新，且在 <code>t = 0</code> 時不顯示流線；為控制輸出時間，同步降低流線版動畫的輸出取樣頻率與解析度。</li>
+<li>新增 <code>scripts/create_groundwater_contour_animation_no_streamline.py</code>，另外輸出一份不含流線的雙情境動畫與末時刻靜態圖，避免覆蓋現有流線版本。</li>
+<li>新增 <code>scripts/create_groundwater_contour_animation_fast.py</code> 與對應快速版輸出檔，實測約 68 秒，可在 3 分鐘內完成。</li>
+</ul>
+<h2>[2026-05-12] animation | 二維耦合溶質傳輸濃度等高線</h2>
+<ul>
+<li>新增 <code>scripts/create_coupled_solute_transport_animation.py</code>，以地下水流方程式先計算水頭 <code>h(x,y,t)</code>，再由 <code>v=-(K/θ)∇h</code> 取得流速場。</li>
+<li>將流速場耦合至溶質傳輸方程式的對流項，模擬濃度 <code>C(x,y,t)</code> 的時變分布。</li>
+<li>輸出 <code>raw/二維耦合溶質傳輸濃度等高線動畫.gif</code> 與 <code>raw/二維耦合溶質傳輸濃度等高線末時刻.png</code>，供報告或課堂展示引用。</li>
+</ul>
+<h2>[2026-05-12] animation | 抽水移除污染物與無通量溶質邊界</h2>
+<ul>
+<li>新增 <code>scripts/create_coupled_cleanup_no_flux_animation.py</code>，重設條件為初始全域濃度 <code>C(x,y,0)=C_0</code>，代表模型域一開始充滿污染物；動畫以相對濃度 <code>C/C_0</code> 呈現。</li>
+<li>溶質傳輸四邊界皆採無通量條件 <code>dC/dn = 0</code>，抽水井以局部匯項移除污染物。</li>
+<li>地下水流仍由水頭方程式計算，並透過 <code>v=-(K/θ)∇h</code> 耦合至溶質傳輸方程式的對流項。</li>
+<li>輸出 <code>raw/二維耦合抽水移除污染物濃度等高線動畫_無通量邊界.gif</code> 與 <code>raw/二維耦合抽水移除污染物濃度等高線末時刻_無通量邊界.png</code>。</li>
+</ul>
+<h2>[2026-06-16] figure | 溶質傳輸解析解空間分布</h2>
+<ul>
+<li>新增 <code>scripts/create_solute_analytical_spatial_distribution.py</code>，以二維瞬時點源解析解繪製固定時間下的相對濃度 <code>C/C_max</code> 空間分布。</li>
+<li>解析解示意改為多孔介質形式，包含孔隙率 <code>θ</code>、Darcy 流速 <code>q</code>、平均孔隙水流速 <code>v=q/θ</code>、水動力延散 <code>D_L=α_L v + D_m</code> 與 <code>D_T=α_T v + D_m</code>、遲滯因子 <code>R</code> 與一階衰減 <code>λ</code>。</li>
+<li>輸出 <code>raw/多孔介質溶質傳輸解析解空間分布圖.png</code>。</li>
+</ul>
+<h2>[2026-06-20] wiki | 地下水流與溶質傳輸圖集</h2>
+<ul>
+<li>新增 <code>pages/07-地下水流與溶質傳輸圖集.md</code>，集中整理本次對話產生的最終版模型圖、地下水流動畫、耦合溶質傳輸動畫與多孔介質解析解圖。</li>
+<li>圖集中的控制方程式、初始條件與邊界條件改用與既有章節一致的展示型 HTML 分式排版，避免瀏覽器 MathML 造成下標與分數線錯位。</li>
+<li>補入地下水流與溶質傳輸的基礎文獻，包括 Theis（1935）、Harbaugh（2005）、Ogata 與 Banks（1961）、Sauty（1980）及 Domenico（1987），並說明本頁方程與 Lin 與 Yeh（2017）論文原式的差異。</li>
+<li>再次檢查全部公式，改為等號對齊並加入式號；將過長的二維解析解改寫為 <code>C=A exp(-Φ)</code>、振幅函數 <code>A(t)</code> 與指數函數 <code>Φ(x,y,t)</code> 三個完整方程式。</li>
+<li>修正解析解中根號與外層分數線重疊的問題，將振幅改寫為兩個相乘分數，使根號擁有獨立橫線；同時放大並右對齊全部方程式編號。</li>
+<li>由於 CSS 拼接的根號在 Edge 中仍會斷線，最終改由瀏覽器原生平方根元件繪製根號，使勾形與上橫線成為同一個不可分離的數學符號。</li>
+<li>更新 <code>Home.md</code> 與 <code>index.md</code> 導覽，並為圖集加入響應式圖片與圖說樣式。</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>
